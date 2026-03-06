@@ -7,7 +7,7 @@ import { useState } from 'react';
 export function BroadcastContainer() {
   const [messages, setMessages] = useState<ArrayMessages>([]);
 
-  function addMessage({ message }: { message: Message }) {
+  function addMessage(message: Message) {
     setMessages(prev => [...prev, { ...message }]);
   }
 

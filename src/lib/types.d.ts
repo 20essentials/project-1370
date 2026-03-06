@@ -1,6 +1,6 @@
 export interface Message {
-  singleMessage: string;
   author: string;
+  singleMessage: string;
   time: string;
   image: string;
 }

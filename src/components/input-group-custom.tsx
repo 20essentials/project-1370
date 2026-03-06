@@ -12,7 +12,7 @@ import TextareaAutosize from 'react-textarea-autosize';
 export function InputGroupCustom({
   addMessage
 }: {
-  addMessage: ({ message }: { message: Message }) => void;
+  addMessage: (message: Message) => void;
 }) {
   return (
     <div className='grid w-full max-w-sm gap-6 mx-auto'>
