@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 
 export function useRandomUserImage() {
   const defaultImage = 'https://avatars.githubusercontent.com/u/202185400?v=4';
@@ -8,7 +8,7 @@ export function useRandomUserImage() {
     const fetchImage = async () => {
       try {
         const res = await fetch('https://randomuser.me/api/');
-        if (!res.ok) throw new Error();
+        if (!res.ok) throw new Error('Error fetching user');
         const data = await res.json();
         const userImage = data?.results?.[0]?.picture?.large;
         setImage(userImage || defaultImage);
@@ -20,5 +20,7 @@ export function useRandomUserImage() {
     fetchImage();
   }, []);
 
-  return image;
+  const memoizedImage = useMemo(() => image, [image]);
+
+  return memoizedImage;
 }

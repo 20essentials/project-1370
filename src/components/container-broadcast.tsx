@@ -1,30 +1,39 @@
 'use client';
+
 import { InputGroupCustom } from '@/components/input-group-custom';
 import { ItemMessagesContainer } from '@/components/message-item';
 import { useRandomUserImage } from '@/hooks/get-image';
-import { PERSON_2 } from '@/lib/const';
 import { ArrayMessages, Message } from '@/lib/types';
 import { useEffect, useMemo, useState } from 'react';
 
 export function BroadcastContainer() {
   const [messages, setMessages] = useState<ArrayMessages>([]);
-  const userProfile = useRandomUserImage();
+  const userProfileImage = useRandomUserImage();
+
   const broadcastChannel = useMemo(
     () => new BroadcastChannel('am-broadcast-papi'),
     []
   );
 
   function addMessage(message: Message) {
-    setMessages(prev => [...prev, { ...message }]);
-    broadcastChannel.postMessage(message);
+    const messageWithId = { 
+      ...message, 
+      id: crypto.randomUUID(), 
+      image: userProfileImage 
+    };
+
+    setMessages(prev => [...prev, messageWithId]);
+    broadcastChannel.postMessage(messageWithId);
   }
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
-      console.log({ event})
-      console.log({ message: event.data });
       const message = event.data;
-      setMessages(prev => [...prev, { ...message, ...PERSON_2 }]);
+
+      setMessages(prev => {
+        if (prev.find(m => m.id === message.id)) return prev;
+        return [...prev, { ...message, author: 'Person 2' }];
+      });
     };
 
     broadcastChannel.addEventListener('message', handleMessage);
@@ -32,7 +41,7 @@ export function BroadcastContainer() {
     return () => {
       broadcastChannel.removeEventListener('message', handleMessage);
     };
-  }, []);
+  }, [broadcastChannel]);
 
   return (
     <>

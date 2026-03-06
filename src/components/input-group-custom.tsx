@@ -24,7 +24,8 @@ export function InputGroupCustom({
       author: PERSON_1.author,
       image: PERSON_1.image,
       singleMessage: text,
-      time: getCurrentTime()
+      time: getCurrentTime(),
+      id: crypto.randomUUID()
     });
 
     setText('');
