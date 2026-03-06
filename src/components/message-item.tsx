@@ -6,22 +6,14 @@ import {
   ItemMedia,
   ItemTitle
 } from '@/components/ui/item';
+import { Message } from '@/lib/types';
 
-const messages = [
+const messages: Message[] = [
   {
     message: 'Midnight City Lights',
     author: 'Neon Dreams',
-    time: '3:45'
-  },
-  {
-    message: 'Coffee Shop Conversations',
-    author: 'The Morning Brew',
-    time: '4:05'
-  },
-  {
-    message: 'Digital Rain',
-    author: 'Cyber Symphony',
-    time: '3:30'
+    time: '3:45',
+    image: ''
   }
 ];
 
