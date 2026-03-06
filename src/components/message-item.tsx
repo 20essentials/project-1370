@@ -6,18 +6,9 @@ import {
   ItemMedia,
   ItemTitle
 } from '@/components/ui/item';
-import { Message } from '@/lib/types';
+import { ArrayMessages } from '@/lib/types';
 
-const messages: Message[] = [
-  {
-    message: 'Midnight City Lights',
-    author: 'Neon Dreams',
-    time: '3:45',
-    image: ''
-  }
-];
-
-export function ItemMessagesContainer() {
+export function ItemMessagesContainer({ messages }: { messages: ArrayMessages }) {
   return (
     <div className='flex w-full max-w-md flex-col gap-6'>
       <ItemGroup className='gap-4'>

@@ -4,3 +4,5 @@ export interface Message {
   time: string;
   image: string;
 }
+
+export type ArrayMessages = Message[];
