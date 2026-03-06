@@ -12,9 +12,9 @@ export function ItemMessagesContainer({ messages }: { messages: ArrayMessages })
   return (
     <div className='flex w-full max-w-md flex-col gap-6'>
       <ItemGroup className='gap-4'>
-        {messages.map(messageObject => (
+        {messages.map((messageObject,i) => (
           <Item
-            key={messageObject.singleMessage}
+            key={i}
             variant='outline'
             asChild
             role='listitem'
