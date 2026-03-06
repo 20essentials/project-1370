@@ -5,9 +5,15 @@ import {
   InputGroupAddon,
   InputGroupButton
 } from '@/components/ui/input-group';
+import { PERSON_1 } from '@/lib/const';
+import { Message } from '@/lib/types';
 import TextareaAutosize from 'react-textarea-autosize';
 
-export function InputGroupCustom() {
+export function InputGroupCustom({
+  addMessage
+}: {
+  addMessage: ({ message }: { message: Message }) => void;
+}) {
   return (
     <div className='grid w-full max-w-sm gap-6 mx-auto'>
       <InputGroup>
@@ -17,7 +23,19 @@ export function InputGroupCustom() {
           placeholder='Write your message...'
         />
         <InputGroupAddon align='block-end'>
-          <InputGroupButton className='ml-auto' size='sm' variant='default'>
+          <InputGroupButton
+            className='ml-auto'
+            size='sm'
+            variant='default'
+            onClick={() => {
+              addMessage({
+                author: PERSON_1.author,
+                image: PERSON_1.image,
+                singleMessage: '',
+                time: '00:00'
+              });
+            }}
+          >
             Send
           </InputGroupButton>
         </InputGroupAddon>

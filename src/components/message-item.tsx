@@ -14,7 +14,7 @@ export function ItemMessagesContainer({ messages }: { messages: ArrayMessages })
       <ItemGroup className='gap-4'>
         {messages.map(messageObject => (
           <Item
-            key={messageObject.message}
+            key={messageObject.singleMessage}
             variant='outline'
             asChild
             role='listitem'
@@ -22,8 +22,8 @@ export function ItemMessagesContainer({ messages }: { messages: ArrayMessages })
             <a href='#'>
               <ItemMedia variant='image'>
                 <img
-                  src={`https://avatar.vercel.sh/${messageObject.message}`}
-                  alt={messageObject.message}
+                  src={messageObject.image}
+                  alt={messageObject.singleMessage}
                   width={32}
                   height={32}
                   className='object-cover grayscale'
@@ -31,7 +31,7 @@ export function ItemMessagesContainer({ messages }: { messages: ArrayMessages })
               </ItemMedia>
               <ItemContent>
                 <ItemTitle className='line-clamp-1'>
-                  {messageObject.message}
+                  {messageObject.singleMessage}
                 </ItemTitle>
                 <ItemDescription>{messageObject.author}</ItemDescription>
               </ItemContent>

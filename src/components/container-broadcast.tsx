@@ -7,9 +7,13 @@ import { useState } from 'react';
 export function BroadcastContainer() {
   const [messages, setMessages] = useState<ArrayMessages>([]);
 
+  function addMessage({ message }: { message: Message }) {
+    setMessages(prev => [...prev, { ...message }]);
+  }
+
   return (
     <>
-      <InputGroupCustom />
+      <InputGroupCustom addMessage={addMessage} />
       <ItemMessagesContainer messages={messages} />
     </>
   );
